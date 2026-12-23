@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3b2a4a">
+  <meta name="description" content="Un campo de tulipanes al atardecer, en 360°.">
+  <title>Un campo para ti</title>
+  <meta name="claude:search" content="Un campo de tulipanes en 3D al atardecer que se recorre con la vista en 360 grados arrastrando. Tiene viento, polen, sonido opcional y un mensaje que se puede ocultar.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 6l5 5 3-7 3 7 5-5v9a8 8 0 01-16 0z' fill='%23e5484d'/%3E%3Cpath d='M16 22v8' stroke='%234f7a3a' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <canvas id="scene" tabindex="0" aria-label="Campo de tulipanes al atardecer. Arrastra o usa las flechas para mirar alrededor."></canvas>
+  <div class="shade" aria-hidden="true"></div>
+
+  <nav class="controls" aria-label="Controles">
+    <button id="btn-recenter" type="button" data-tip="Mirar al atardecer" aria-label="Mirar al atardecer">
+      <svg viewBox="0 0 24 24"><path d="M3 17h18M7 17a5 5 0 0110 0M12 5v3M4.9 9.9L7 12M19.1 9.9L17 12M7 21h10"/></svg>
+    </button>
+    <button id="btn-message" type="button" data-tip="Ocultar mensaje" aria-label="Ocultar mensaje" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/><path class="slash" d="M4 4l16 16"/></svg>
+    </button>
+    <button id="btn-audio" type="button" data-tip="Activar sonido" aria-label="Activar sonido ambiental" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="waves" d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+    </button>
+    <button id="btn-gyro" type="button" data-tip="Usar giroscopio" aria-label="Usar giroscopio" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 8c-1.5 2.5-1.5 5.5 0 8M20 8c1.5 2.5 1.5 5.5 0 8"/></svg>
+    </button>
+  </nav>
+
+  <main class="message" id="message">
+    <p class="hint" id="hint">Arrastra para mirar a tu alrededor</p>
+    <h1><span>Te mereces un campo,</span> <span>no solamente una flor.</span></h1>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="loader" id="loader" role="status">
+    <span class="loader-line"></span>
+    <p>Sembrando tulipanes…</p>
+  </div>
+
+  <div class="fallback" id="fallback" hidden>
+    <p id="fallback-text">Tu navegador no pudo mostrar el campo en 3D.</p>
+    <button type="button" id="btn-retry">Reintentar</button>
+  </div>
+
+  <noscript><p class="noscript">Te mereces un campo, no solamente una flor. (Activa JavaScript para verlo.)</p></noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
